@@ -18,9 +18,21 @@ export function ensurePmtilesProtocol(): void {
   if (typeof window === 'undefined' || protocolRegistered) return;
   maplibregl.setWorkerUrl(`${window.location.origin}/maplibre-gl-worker.mjs`);
   const protocol = new Protocol();
+  type ProtocolResult = Awaited<ReturnType<maplibregl.AddProtocolAction>>;
   maplibregl.addProtocol('pmtiles', async (params, abortController) => {
+    if (abortController.signal.aborted) {
+      return { data: new ArrayBuffer(0) };
+    }
+    const localController = new AbortController();
     try {
-      return await protocol.tile(params, abortController);
+      const tile = (await protocol.tile(
+        params,
+        localController
+      )) as ProtocolResult;
+      if (abortController.signal.aborted) {
+        return { data: new ArrayBuffer(0) };
+      }
+      return tile;
     } catch (err) {
       const name = (err as { name?: string } | undefined)?.name;
       if (abortController.signal.aborted || name === 'AbortError') {

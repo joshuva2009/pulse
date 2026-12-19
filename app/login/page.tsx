@@ -52,16 +52,20 @@ function LoginContent() {
   const [dirLoading, setDirLoading] = useState(true);
 
   useEffect(() => {
-    const controller = new AbortController();
-    fetch('/api/auth/directory', { cache: 'no-store', signal: controller.signal })
+    let cancelled = false;
+    fetch('/api/auth/directory', { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : { entries: [] }))
       .then((data: { entries?: DirectoryEntry[] }) => {
-        setDirectory(data.entries ?? []);
+        if (!cancelled) setDirectory(data.entries ?? []);
       })
       .catch(() => {})
-      .finally(() => setDirLoading(false));
+      .finally(() => {
+        if (!cancelled) setDirLoading(false);
+      });
 
-    return () => controller.abort('Login directory unmounted');
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const countsByRole = useMemo(() => {

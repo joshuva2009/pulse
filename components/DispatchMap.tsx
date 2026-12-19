@@ -243,13 +243,11 @@ export default function DispatchMap({
     }
 
     let cancelled = false;
-    const controller = new AbortController();
 
     const fetchLeg1 = assignedAmb
       ? fetch('/api/route', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          signal: controller.signal,
           body: JSON.stringify({
             fromLat: assignedAmb.lat,
             fromLng: assignedAmb.lng,
@@ -265,7 +263,6 @@ export default function DispatchMap({
       ? fetch('/api/route', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          signal: controller.signal,
           body: JSON.stringify({
             fromLat: targetInc.crash_lat,
             fromLng: targetInc.crash_lng,
@@ -324,7 +321,6 @@ export default function DispatchMap({
 
     return () => {
       cancelled = true;
-      controller.abort('cleanup');
     };
   }, [mapReady, ambulances, incidents, hospitals, selectedIncidentId]);
 

@@ -40,8 +40,9 @@ export default function RiderLocationPicker({
   const mapRef = useRef<maplibregl.Map | null>(null);
   const riderMarkerRef = useRef<maplibregl.Marker | null>(null);
   const hospitalMarkersRef = useRef<maplibregl.Marker[]>([]);
-  const reverseAbortRef = useRef<AbortController | null>(null);
-  const searchAbortRef = useRef<AbortController | null>(null);
+  const mountedRef = useRef(true);
+  const reverseSeqRef = useRef(0);
+  const searchSeqRef = useRef(0);
   const onLocationChangeRef = useRef(onLocationChange);
   onLocationChangeRef.current = onLocationChange;
 
@@ -58,27 +59,29 @@ export default function RiderLocationPicker({
     const roundedLng = Number(newLng.toFixed(5));
     onLocationChangeRef.current(roundedLat, roundedLng);
 
-    reverseAbortRef.current?.abort('superseded');
-    const controller = new AbortController();
-    reverseAbortRef.current = controller;
+    const seq = ++reverseSeqRef.current;
 
     try {
       const res = await fetch(
-        `/api/geocode?lat=${roundedLat}&lng=${roundedLng}`,
-        { signal: controller.signal }
+        `/api/geocode?lat=${roundedLat}&lng=${roundedLng}`
       );
       if (res.ok) {
         const data = (await res.json()) as { address?: string };
-        if (data.address && !controller.signal.aborted) {
+        if (
+          data.address &&
+          mountedRef.current &&
+          seq === reverseSeqRef.current
+        ) {
           onLocationChangeRef.current(roundedLat, roundedLng, data.address);
         }
       }
     } catch {
-      // Keep coordinates if geocode fails or was superseded
+      // Keep coordinates if geocode fails
     }
   };
 
   useEffect(() => {
+    mountedRef.current = true;
     const el = containerRef.current;
     if (!el) return;
     let cancelled = false;
@@ -132,8 +135,7 @@ export default function RiderLocationPicker({
 
     return () => {
       cancelled = true;
-      reverseAbortRef.current?.abort('unmount');
-      searchAbortRef.current?.abort('unmount');
+      mountedRef.current = false;
       hospitalMarkersRef.current.forEach((m) => m.remove());
       hospitalMarkersRef.current = [];
       riderMarkerRef.current?.remove();
@@ -187,33 +189,31 @@ export default function RiderLocationPicker({
     const q = searchQuery.trim();
     if (!q) return;
 
-    searchAbortRef.current?.abort('superseded');
-    const controller = new AbortController();
-    searchAbortRef.current = controller;
+    const seq = ++searchSeqRef.current;
 
     setSearching(true);
     setSearchNotice(null);
     try {
-      const res = await fetch(`/api/geocode?q=${encodeURIComponent(q)}`, {
-        signal: controller.signal,
-      });
+      const res = await fetch(`/api/geocode?q=${encodeURIComponent(q)}`);
+      if (!mountedRef.current || seq !== searchSeqRef.current) return;
       if (!res.ok) {
         setSearchNotice('Search service unavailable; click map or drag pin.');
         setSearchResults([]);
         return;
       }
       const data = (await res.json()) as { results?: GeocodePlaceResult[] };
+      if (!mountedRef.current || seq !== searchSeqRef.current) return;
       const results = data.results ?? [];
       setSearchResults(results);
       if (results.length === 0) {
         setSearchNotice('No matching locations found in NH45/Chennai corridor.');
       }
     } catch {
-      if (!controller.signal.aborted) {
+      if (mountedRef.current && seq === searchSeqRef.current) {
         setSearchNotice('Location search timed out; click map or drag pin.');
       }
     } finally {
-      if (!controller.signal.aborted) {
+      if (mountedRef.current && seq === searchSeqRef.current) {
         setSearching(false);
       }
     }

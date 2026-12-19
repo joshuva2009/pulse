@@ -278,13 +278,11 @@ export default function RouteMap({
       status === 'FALLBACK_TRAUMA';
 
     let cancelled = false;
-    const controller = new AbortController();
 
     const fetchPickupLeg = assignedAmbulance
       ? fetch('/api/route', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          signal: controller.signal,
           body: JSON.stringify({
             fromLat: assignedAmbulance.lat,
             fromLng: assignedAmbulance.lng,
@@ -301,7 +299,6 @@ export default function RouteMap({
         ? fetch('/api/route', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            signal: controller.signal,
             body: JSON.stringify({
               fromLat: crashLat,
               fromLng: crashLng,
@@ -384,7 +381,6 @@ export default function RouteMap({
 
     return () => {
       cancelled = true;
-      controller.abort('cleanup');
     };
   }, [
     mapReady,
