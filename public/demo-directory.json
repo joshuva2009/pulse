@@ -1,0 +1,158 @@
+{
+  "entries": [
+    {
+      "role": "rider",
+      "login_id": "RDR-03",
+      "email": "rider3@pulse.app",
+      "label": "Ananya Sundaram",
+      "subtitle": "NFC-BLEED-03 · Demo Rider"
+    },
+    {
+      "role": "rider",
+      "login_id": "RDR-CRIT-02",
+      "email": "rider@pulse.app",
+      "label": "Vikramaditya Nair",
+      "subtitle": "NFC-CRIT-02 · Demo Rider"
+    },
+    {
+      "role": "rider",
+      "login_id": "RDR-01",
+      "email": "rider1@pulse.app",
+      "label": "Karthik Subramanian",
+      "subtitle": "NFC-STABLE-01 · Demo Rider"
+    },
+    {
+      "role": "dispatcher",
+      "login_id": "DISP-NH45-01",
+      "email": "dispatcher@pulse.app",
+      "label": "108 CAD Station 01",
+      "subtitle": "NH45 North Sector · Karthik Subramanian"
+    },
+    {
+      "role": "dispatcher",
+      "login_id": "DISP-NH45-02",
+      "email": "dispatcher2@pulse.app",
+      "label": "108 CAD Station 02",
+      "subtitle": "Chengalpattu Sector · Divya Natarajan"
+    },
+    {
+      "role": "paramedic",
+      "login_id": "EMT-TN-402",
+      "email": "paramedic@pulse.app",
+      "label": "TN-108-NH45-01",
+      "subtitle": "Unit Crew: Senthil Kumar"
+    },
+    {
+      "role": "paramedic",
+      "login_id": "EMT-TN-403",
+      "email": "paramedic2@pulse.app",
+      "label": "TN-108-NH45-02",
+      "subtitle": "Unit Crew: Murugan Vel"
+    },
+    {
+      "role": "hospital",
+      "login_id": "ER-NIN-001",
+      "email": "hospital@pulse.app",
+      "label": "SRM Medical College Hospital & Research Centre",
+      "subtitle": "Chengalpattu · Private · TERTIARY TRAUMA"
+    },
+    {
+      "role": "hospital",
+      "login_id": "ER-NIN-002",
+      "email": "er-nin-002@pulse.app",
+      "label": "Chengalpattu Government Medical College Hospital",
+      "subtitle": "Chengalpattu · Public · GOVT TRAUMA"
+    },
+    {
+      "role": "hospital",
+      "login_id": "ER-NIN-003",
+      "email": "er-nin-003@pulse.app",
+      "label": "Dr. Rela Institute & Medical Centre",
+      "subtitle": "Chengalpattu · Private · TERTIARY TRAUMA"
+    },
+    {
+      "role": "hospital",
+      "login_id": "ER-NIN-004",
+      "email": "er-nin-004@pulse.app",
+      "label": "Hindu Mission Hospital",
+      "subtitle": "Chengalpattu · Private · MULTI SPECIALTY"
+    },
+    {
+      "role": "hospital",
+      "login_id": "ER-NIN-005",
+      "email": "er-nin-005@pulse.app",
+      "label": "Chromepet Government General Hospital",
+      "subtitle": "Chengalpattu · Public · GOVT TRAUMA"
+    },
+    {
+      "role": "hospital",
+      "login_id": "ER-NIN-006",
+      "email": "er-nin-006@pulse.app",
+      "label": "Deepam Hospital Tambaram",
+      "subtitle": "Chengalpattu · Private · MULTI SPECIALTY"
+    },
+    {
+      "role": "hospital",
+      "login_id": "ER-NIN-007",
+      "email": "hospital2@pulse.app",
+      "label": "Tagore Medical College & Hospital",
+      "subtitle": "Chengalpattu · Private · TERTIARY TRAUMA"
+    },
+    {
+      "role": "hospital",
+      "login_id": "ER-NIN-008",
+      "email": "er-nin-008@pulse.app",
+      "label": "JSP Hospital Guduvanchery",
+      "subtitle": "Chengalpattu · Private · MULTI SPECIALTY"
+    },
+    {
+      "role": "hospital",
+      "login_id": "ER-NIN-009",
+      "email": "er-nin-009@pulse.app",
+      "label": "Rajiv Gandhi Government General Hospital",
+      "subtitle": "Chennai · Public · GOVT TRAUMA"
+    },
+    {
+      "role": "hospital",
+      "login_id": "ER-NIN-010",
+      "email": "er-nin-010@pulse.app",
+      "label": "MIOT International Hospital",
+      "subtitle": "Chennai · Private · TERTIARY TRAUMA"
+    },
+    {
+      "role": "hospital",
+      "login_id": "ER-NIN-011",
+      "email": "er-nin-011@pulse.app",
+      "label": "Gleneagles Global Health City",
+      "subtitle": "Chennai · Private · TERTIARY TRAUMA"
+    },
+    {
+      "role": "hospital",
+      "login_id": "ER-NIN-012",
+      "email": "er-nin-012@pulse.app",
+      "label": "Dr. Kamakshi Memorial Hospital",
+      "subtitle": "Chennai · Private · MULTI SPECIALTY"
+    },
+    {
+      "role": "hospital",
+      "login_id": "ER-NIN-013",
+      "email": "er-nin-013@pulse.app",
+      "label": "Apollo Speciality Hospital OMR",
+      "subtitle": "Chennai · Private · TERTIARY TRAUMA"
+    },
+    {
+      "role": "hospital",
+      "login_id": "ER-NIN-014",
+      "email": "er-nin-014@pulse.app",
+      "label": "Maraimalai Nagar Primary Health Centre",
+      "subtitle": "Chengalpattu · Public · CLINIC"
+    },
+    {
+      "role": "hospital",
+      "login_id": "ER-NIN-015",
+      "email": "er-nin-015@pulse.app",
+      "label": "Guduvanchery Urban Primary Health Centre",
+      "subtitle": "Chengalpattu · Public · CLINIC"
+    }
+  ]
+}
