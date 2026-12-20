@@ -1,13 +1,13 @@
 # Pulse — Emergency Response Platform Specification
 
-## 1. Project Identity & Planned Design System
+## 1. Project Identity & Design System
 
 - **App Name:** Pulse
-- **Stack:** Next.js (App Router, TypeScript, Tailwind CSS) + Supabase (PostgreSQL + Realtime) + Leaflet/OSRM (installed in UI step)
-- **UI Direction (Planned for UI Steps):**
-  - Ultra-minimalist, high-contrast monochrome clinical layout: matte black (`#0A0A0A`), off-white (`#FAFAFA`), warm neutral grays, `1px` hairline borders.
+- **Stack:** Next.js (App Router, TypeScript, Tailwind CSS) + Supabase (PostgreSQL, Auth, Realtime) + MapLibre GL JS / PMTiles / OSRM
+- **UI System:**
+  - Ultra-minimalist, high-contrast monochrome clinical layout: matte black (`#0B0B0C`), off-white (`#FAFAFA`), warm neutral grays, `1px` hairline borders.
   - Typography: `Inter` for UI copy and `IBM Plex Mono` for incident codes, coordinates, timestamps, and vitals.
-  - Color discipline: Color strictly reserved for severity badges (`CRITICAL`, `MODERATE`, `STABLE`) and `Accept` / `Reject` hospital actions.
+  - Color discipline: Color strictly reserved for severity badges (`CRITICAL`, `MODERATE`, `STABLE`), severe allergy alerts, reroute warnings, and primary emergency / `Accept` / `Reject` actions.
   - Zero gradients, zero heavy shadows, zero visual clutter.
 
 ---
